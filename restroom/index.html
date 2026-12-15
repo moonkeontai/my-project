@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="화장실">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>가는 길 화장실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#111;color:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#top{display:flex;gap:8px;align-items:center;padding:8px 12px}
+#status{flex:1;font-size:15px;color:#bbb}
+button{font:inherit;font-size:16px;border:0;border-radius:10px;padding:10px 14px;background:#333;color:#fff}
+#start{display:block;width:calc(100% - 24px);margin:12px;padding:22px;font-size:24px;background:#0a84ff}
+#map{height:36vh;background:#222}
+#list{list-style:none;margin:0;padding:8px}
+li a{display:flex;gap:12px;align-items:center;background:#1e1e1e;border-left:8px solid;border-radius:12px;padding:12px;margin-bottom:8px;color:#fff;text-decoration:none}
+.arrow{font-size:30px;width:34px;text-align:center}
+.name{font-size:19px;font-weight:700}.sub{font-size:14px;color:#aaa}
+.dist{margin-left:auto;font-size:22px;font-weight:700;white-space:nowrap}
+.note{font-size:12px;color:#888;padding:0 14px 16px}
+</style></head><body>
+<div id="top"><div id="status">아래 버튼을 눌러 시작하세요</div><button id="mode">앞쪽만</button></div>
+<button id="start">화장실 찾기 시작</button>
+<div id="map"></div>
+<ul id="list"></ul>
+<p class="note">파랑 화장실 · 초록 휴게소 · 주황 주유소 / 거리는 직선거리입니다. 고속도로 휴게소는 이름의 "○○방향"을 확인하세요. 주유소 화장실은 현장에서 이용 가능 여부가 다를 수 있습니다. 누르면 카카오맵 길안내가 열립니다.</p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
