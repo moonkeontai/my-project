@@ -31,7 +31,8 @@ async function search(){
     query("개방화장실",5000,"toilet",d=>cat(d,"화장실")),
     query("공중화장실",5000,"toilet",d=>cat(d,"화장실")),
     query("화장실",3000,"toilet",d=>cat(d,"화장실")),
-    query("휴게소",20000,"rest",d=>cat(d,"휴게소")),
+    query("휴게소",20000,"rest",d=>cat(d,"휴게소")&&!/쉼터/.test(d.place_name.replace("졸음쉼터",""))),
+    query("졸음쉼터",20000,"rest",d=>d.place_name.includes("졸음쉼터")),
     query("주유소",5000,"gas",d=>d.category_group_code==="OL7")]);
   if(mine!==seq) return;
   if(res.every(r=>r===null)){lastSearch=null;status("검색 실패 - 잠시 후 다시 시도합니다");return}
