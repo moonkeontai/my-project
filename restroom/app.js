@@ -88,6 +88,9 @@ $("start").onclick=async()=>{
   ps=new kakao.maps.services.Places();
   map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.5665,126.978),level:5});
   status("위치를 확인하는 중…");
+  // 확인용: ?test=위도,경도 로 열면 그 위치에서 검색 결과를 확인할 수 있음
+  const t=(new URLSearchParams(location.search).get("test")||"").split(",").map(Number);
+  if(t.length===2&&t.every(Number.isFinite)) return onPos({coords:{latitude:t[0],longitude:t[1],accuracy:10}});
   navigator.geolocation.watchPosition(onPos,e=>status(e.code===1?"설정에서 위치 권한을 허용해 주세요":"위치를 찾지 못했습니다"),
     {enableHighAccuracy:true,maximumAge:2000,timeout:20000});
 };
